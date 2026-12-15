@@ -43,16 +43,15 @@ public class VisualDesktopTest {
         sauceOptions.put("username", System.getenv("SAUCE_USERNAME"));
         sauceOptions.put("accessKey", System.getenv("SAUCE_ACCESS_KEY"));
         sauceOptions.put("build", "Visual-Demo-Java-TestNG");
-        sauceOptions.put("buildName", "Swag Labs");
 
         capabilities.setCapability("sauce:options", sauceOptions);
 
         URL url = new URL("https://ondemand.us-west-1.saucelabs.com/wd/hub");
         driver = new RemoteWebDriver(url, capabilities);
-        visual = new VisualApi.Builder(driver, username, accessKey, DataCenter.US_WEST_1)
+        visual = new VisualApi.Builder(driver, username, accessKey)
                 .withBuild("Sauce Visual Test")
                 .withBranch("main")
-                .withProject("Implementation Examples")
+                .withProject("Visual Demo")
                 .withCaptureDom(true)
                 .build();
     }

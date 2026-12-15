@@ -24,16 +24,16 @@ public class iOSWebAppTest {
         // Set the desired capabilities for iOS
         MutableCapabilities caps = new MutableCapabilities();
         caps.setCapability("platformName", "iOS");
-        caps.setCapability("platformVersion", "16");
-        caps.setCapability("browserName", "Chrome");  // The filename of the mobile app
+        caps.setCapability("browserName", "Safari");
         caps.setCapability("appium:deviceName", "iPhone.*");
-        caps.setCapability("appium:deviceOrientation", "portrait");
+        caps.setCapability("appium:platformVersion", "26");
         caps.setCapability("appium:automationName", "XCUITest");
         MutableCapabilities sauceOptions = new MutableCapabilities();
         sauceOptions.setCapability("username", System.getenv("SAUCE_USERNAME"));
         sauceOptions.setCapability("accessKey", System.getenv("SAUCE_ACCESS_KEY"));
         sauceOptions.setCapability("build", "Implementation-Demo");
         sauceOptions.setCapability("name", "iOS Real Device - Swag Labs User Login");
+        sauceOptions.setCapability("appiumVersion", "appium3-2026-04");
         caps.setCapability("sauce:options", sauceOptions);
 
         URL url = new URL("https://ondemand.us-west-1.saucelabs.com:443/wd/hub");
@@ -43,8 +43,8 @@ public class iOSWebAppTest {
     @Test
     public void addToCart() {
 
-        //driver.navigate().to("https://www.saucedemo.com");
-        driver.get("https://www.saucedemo.com");
+        driver.navigate().to("https://www.saucedemo.com");
+        //driver.get("https://www.saucedemo.com");
         By usernameFieldLocator = By.cssSelector("#user-name");
         By passwordFieldLocator = By.cssSelector("#password");
         By submitButtonLocator = By.cssSelector(".btn_action");

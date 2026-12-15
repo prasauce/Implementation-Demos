@@ -31,12 +31,8 @@ public class SimNativeAppTest {
         // Set the desired capabilities for iOS
         MutableCapabilities caps = new MutableCapabilities();
         caps.setCapability("platformName", "iOS");
-        //caps.setCapability("platformVersion", "16.0");
-        //caps.setCapability("appium:deviceName", "iPhone Simulator");
-
-        //Instant Boot Simulator
-        caps.setCapability("appium:platformVersion", "latest");
-        caps.setCapability("appium:deviceName", "iPhone Instant Simulator");
+        caps.setCapability("appium:platformVersion", "27.1");
+        caps.setCapability("appium:deviceName", "iPhone Duo Simulator");
         caps.setCapability("appium:app", "storage:filename=SauceLabs-Demo-App.Simulator.zip");  // The filename of the mobile app
         caps.setCapability("appium:deviceOrientation", "portrait");
         caps.setCapability("appium:automationName", "XCUITest");
@@ -44,8 +40,8 @@ public class SimNativeAppTest {
         sauceOptions.setCapability("username", System.getenv("SAUCE_USERNAME"));
         sauceOptions.setCapability("accessKey", System.getenv("SAUCE_ACCESS_KEY"));
         sauceOptions.setCapability("build", "Implementation-Demo");
-        sauceOptions.setCapability("name", "iOS Simulator - Add Item To Cart");
-        sauceOptions.setCapability("appiumVersion", "2.0.0");
+        sauceOptions.setCapability("name", "iOS Duo Simulator - Add Item To Cart");
+        sauceOptions.setCapability("appiumVersion", "3.8.0");
         caps.setCapability("sauce:options", sauceOptions);
 
         URL url = new URL("https://ondemand.us-west-1.saucelabs.com:443/wd/hub");
@@ -58,18 +54,18 @@ public class SimNativeAppTest {
         JavascriptExecutor js = (JavascriptExecutor) driver;
 
 
-        By backpack = AppiumBy.accessibilityId("Sauce Labs Backpack");
+        By backpack = AppiumBy.xpath("(//XCUIElementTypeImage[@name=\"Product Image\"])[1]");
         js.executeScript("sauce:context=Clicking on Backpack");
         waitAndClick(backpack);
 
         js.executeScript("sauce:context=Scrolling down");
         scrollDown();
 
-        By addToCartButton = AppiumBy.accessibilityId("AddToCart");
+        By addToCartButton = AppiumBy.xpath("//XCUIElementTypeButton[@name=\"AddToCart\"]");
         js.executeScript("sauce:context=Clicking on Add To Cart button");
         waitAndClick(addToCartButton);
 
-        By cartButton = AppiumBy.accessibilityId("Cart-tab-item");
+        By cartButton = AppiumBy.xpath("//XCUIElementTypeButton[@name=\"Cart-tab-item\"]");
         js.executeScript("sauce:context=Clicking on Cart");
         waitAndClick(cartButton);
 

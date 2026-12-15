@@ -15,20 +15,20 @@ import java.util.*;
  */
 
 public class ParallelCrossBrowserTests {
-    private static final String timestamp = DateTimeFormatter.ofPattern("yyyy-MM-dd-HH:mm:ss").format(LocalDateTime.now());
+    private static final String timestamp = DateTimeFormatter.ofPattern("yyyy-MM-dd-HH").format(LocalDateTime.now());
     // DataProvider method to provide different browser configurations for parallel test execution
     @DataProvider(name = "browsers", parallel = true)
     public static Object[][] getBrowserConfigurations() {
         return new Object[][] {
-                {"firefox", "latest", "Windows 10"},
+                {"firefox", "latest", "Windows 11"},
                 {"microsoftedge", "latest", "Windows 10"},
-                {"chrome", "latest", "macOS 13"},
-                {"firefox", "latest", "macOS 13"},
-                {"safari", "latest", "macOS 13"},
+                {"chrome", "latest", "macOS 26"},
+                {"firefox", "latest", "macOS 26"},
+                {"safari", "latest", "macOS 27"},
                 {"microsoftedge", "latest", "Windows 11"},
-                {"chrome", "latest", "macOS 12"},
-                {"firefox", "latest", "macOS 12"},
-                {"safari", "latest", "macOS 12"},
+                {"chrome", "latest", "macOS 26"},
+                {"firefox", "latest", "macOS 26"},
+                {"safari", "latest", "macOS 27"},
                 {"microsoftedge", "latest", "Windows 11"},
         };
     }

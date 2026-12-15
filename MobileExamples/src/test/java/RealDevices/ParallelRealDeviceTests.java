@@ -26,11 +26,10 @@ public class ParallelRealDeviceTests {
     @DataProvider(name = "devices", parallel = true)
     public static Object[][] getBrowserConfigurations() {
         return new Object[][] {
-                {"Android", "Google Pixel.*", "^1[0-3].*"},
-                {"Android", "Samsung Galaxy.*", "^1[0-3].*"},
-                {"Android", "OnePlus.*", "^1[0-3].*"},
-                {"Android", "Google Pixel.*", "^1[0-3].*"},
-                {"Android", "Samsung Galaxy.*", "^1[0-3].*"}
+                {"Android", "Google Pixel.*", "^1[4-7].*"},
+                {"Android", "Samsung Galaxy.*", "^1[4-7].*"},
+                {"Android", "Google Pixel.*", "^1[4-7].*"},
+                {"Android", "Samsung Galaxy.*", "^1[4-7].*"}
         };
     }
 
@@ -49,6 +48,7 @@ public class ParallelRealDeviceTests {
         sauceOptions.setCapability("accessKey", System.getenv("SAUCE_ACCESS_KEY"));
         sauceOptions.setCapability("build", "Parallelization-RDC-Build-"+timestamp);
         sauceOptions.setCapability("name", "Parallel Real Devices - Select Item From Catalog");
+        sauceOptions.setCapability("appiumVersion", "latest");
         caps.setCapability("sauce:options", sauceOptions);
 
         URL url = new URL("https://ondemand.us-west-1.saucelabs.com:443/wd/hub");

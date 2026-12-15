@@ -24,9 +24,9 @@ public class SimWebAppTest {
         // Set the desired capabilities for iOS
         MutableCapabilities caps = new MutableCapabilities();
         caps.setCapability("platformName", "iOS");
-        caps.setCapability("platformVersion", "16.0");
-        caps.setCapability("browserName", "Safari");  // The filename of the mobile app
-        caps.setCapability("appium:deviceName", "iPhone 14 Pro Max Simulator");
+        caps.setCapability("appium:platformVersion", "27.1");
+        caps.setCapability("appium:deviceName", "iPhone Duo Simulator");
+        caps.setCapability("browserName", "Safari");
         caps.setCapability("appium:deviceOrientation", "portrait");
         caps.setCapability("appium:automationName", "XCUITest");
         MutableCapabilities sauceOptions = new MutableCapabilities();

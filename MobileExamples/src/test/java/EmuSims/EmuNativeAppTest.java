@@ -33,9 +33,9 @@ public class EmuNativeAppTest {
         // Set the desired capabilities for Android
         MutableCapabilities caps = new MutableCapabilities();
         caps.setCapability("platformName", "Android");
-        caps.setCapability("appium:app", "storage:filename=mda-2.0.0-21.apk");  // The filename of the mobile app
-        caps.setCapability("appium:deviceName", "Android GoogleAPI Emulator");
-        caps.setCapability("appium:platformVersion", "13.0");
+        caps.setCapability("appium:app", "storage:filename=mda-2.2.0-25.apk");  // The filename of the mobile app
+        caps.setCapability("appium:deviceName", "Google ARM Medium Phone Emulator");
+        caps.setCapability("appium:platformVersion", "17.0");
         caps.setCapability("appium:deviceOrientation", "portrait");
         caps.setCapability("appium:automationName", "UiAutomator2");
         caps.setCapability("appium:appPackage", "com.saucelabs.mydemoapp.android");
@@ -56,7 +56,7 @@ public class EmuNativeAppTest {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
         JavascriptExecutor js = (JavascriptExecutor) driver;
 
-        By backpack = AppiumBy.accessibilityId("Sauce Labs Backpack");
+        By backpack = AppiumBy.id("com.saucelabs.mydemoapp.android:id/productIV");
         js.executeScript("sauce:context=Clicking on Backpack");
         waitAndClick(backpack);
 

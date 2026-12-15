@@ -33,9 +33,9 @@ public class AppCrashTest {
         // Set the desired capabilities for Android
         MutableCapabilities caps = new MutableCapabilities();
         caps.setCapability("platformName", "Android");
-        caps.setCapability("appium:app", "storage:filename=mda-2.0.1-22.apk");  // The filename of the mobile app
+        caps.setCapability("appium:app", "storage:filename=mda-2.2.0-25.apk");  // The filename of the mobile app
         caps.setCapability("appium:deviceName", "Google.*");
-        caps.setCapability("appium:platformVersion", "13");
+        caps.setCapability("appium:platformVersion", "16");
         caps.setCapability("appium:deviceOrientation", "portrait");
         caps.setCapability("appium:automationName", "UiAutomator2");
         MutableCapabilities sauceOptions = new MutableCapabilities();
@@ -43,6 +43,8 @@ public class AppCrashTest {
         sauceOptions.setCapability("accessKey", System.getenv("SAUCE_ACCESS_KEY"));
         sauceOptions.setCapability("build", "Implementation-Demo");
         sauceOptions.setCapability("name", "Android Real Device - App Crash Example");
+        sauceOptions.setCapability("appiumVersion", "latest");
+        sauceOptions.setCapability("crashReporting", true);
         caps.setCapability("sauce:options", sauceOptions);
 
         URL url = new URL("https://ondemand.us-west-1.saucelabs.com:443/wd/hub");
@@ -54,7 +56,7 @@ public class AppCrashTest {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
         JavascriptExecutor js = (JavascriptExecutor) driver;
 
-        By backpack = AppiumBy.accessibilityId("Sauce Labs Backpack");
+        By backpack = AppiumBy.xpath("(//android.widget.ImageView[@content-desc=\"Product Image\"])[2]");
         js.executeScript("sauce:context=Clicking on Backpack");
         waitAndClick(backpack);
 
@@ -67,8 +69,8 @@ public class AppCrashTest {
 
         driver.navigate().back();
 
-        By brokenItem = AppiumBy.accessibilityId("Sauce Labs Bike Light");
-        js.executeScript("sauce:context=Clicking on Broken Item");
+        By brokenItem = AppiumBy.xpath("(//android.widget.ImageView[@content-desc=\"Product Image\"])[2]");
+        js.executeScript("sauce:context=Clicking on Broken Item to trigger crash");
         waitAndClick(brokenItem);
 
         js.executeScript("sauce:context=Clicking on Add To Cart button");

@@ -30,13 +30,14 @@ public class AndroidWebAppTest {
         caps.setCapability("browserName", "Chrome");
         caps.setCapability("appium:deviceName", "Google.*");
         caps.setCapability("appium:deviceOrientation", "portrait");
-        caps.setCapability("appium:platformVersion", "13");
+        caps.setCapability("appium:platformVersion", "16");
         caps.setCapability("appium:automationName", "UiAutomator2");
         MutableCapabilities sauceOptions = new MutableCapabilities();
         sauceOptions.setCapability("username", System.getenv("SAUCE_USERNAME"));
         sauceOptions.setCapability("accessKey", System.getenv("SAUCE_ACCESS_KEY"));
         sauceOptions.setCapability("build", "Implementation-Demo");
         sauceOptions.setCapability("name", "Android Real Device - Swag Labs User Login");
+        sauceOptions.setCapability("appiumVersion", "latest");
         caps.setCapability("sauce:options", sauceOptions);
 
         URL url = new URL("https://ondemand.us-west-1.saucelabs.com:443/wd/hub");

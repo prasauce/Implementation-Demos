@@ -26,9 +26,9 @@ public class EmuWebAppTest {
         MutableCapabilities caps = new MutableCapabilities();
         caps.setCapability("platformName", "Android");
         caps.setCapability("browserName", "Chrome");
-        caps.setCapability("appium:deviceName", "Google Pixel 6 Pro GoogleAPI Emulator");
+        caps.setCapability("appium:deviceName", "Google ARM Medium Phone Emulator");
         caps.setCapability("appium:deviceOrientation", "portrait");
-        caps.setCapability("appium:platformVersion", "13");
+        caps.setCapability("appium:platformVersion", "17.0");
         caps.setCapability("appium:automationName", "UiAutomator2");
         MutableCapabilities sauceOptions = new MutableCapabilities();
         sauceOptions.setCapability("username", System.getenv("SAUCE_USERNAME"));

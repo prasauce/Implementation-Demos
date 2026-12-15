@@ -30,9 +30,9 @@ public class AndroidNativeAppTest {
         // Set the desired capabilities for Android
         MutableCapabilities caps = new MutableCapabilities();
         caps.setCapability("platformName", "Android");
-        caps.setCapability("appium:app", "storage:filename=mda-2.0.1-22.apk");
+        caps.setCapability("appium:app", "storage:filename=mda-2.2.0-25.apk");
         caps.setCapability("appium:deviceName", "Google.*");
-        caps.setCapability("appium:platformVersion", "12");
+        caps.setCapability("appium:platformVersion", "16");
         caps.setCapability("appium:deviceOrientation", "portrait");
         caps.setCapability("appium:automationName", "UiAutomator2");
         caps.setCapability("appium:noReset",true); //NoReset
@@ -42,6 +42,7 @@ public class AndroidNativeAppTest {
         sauceOptions.setCapability("accessKey", System.getenv("SAUCE_ACCESS_KEY"));
         sauceOptions.setCapability("build", "Implementation-Demo");
         sauceOptions.setCapability("name", "Android Real Device - Add Item To Cart");
+        sauceOptions.setCapability("appiumVersion", "latest");
         //sauceOptions.setCapability("tunnelName","<TUNNEL-NAME>");
         //sauceOptions.setCapability("tunnelOwner", "<TUNNEL-OWNER>");
         caps.setCapability("sauce:options", sauceOptions);
@@ -53,7 +54,7 @@ public class AndroidNativeAppTest {
     public void addToCart() {
         JavascriptExecutor js = driver;
 
-        By backpack = AppiumBy.accessibilityId("Sauce Labs Backpack");
+        By backpack = AppiumBy.id("com.saucelabs.mydemoapp.android:id/productIV");
         js.executeScript("sauce:context=Clicking on Backpack");
         waitAndClick(backpack);
 

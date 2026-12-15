@@ -31,18 +31,17 @@ public class iOSNativeAppTest {
         // Set the desired capabilities for iOS
         MutableCapabilities caps = new MutableCapabilities();
         caps.setCapability("platformName", "iOS");
-        caps.setCapability("platformVersion", "16");
         caps.setCapability("appium:app", "storage:filename=SauceLabs-Demo-App.ipa");  // The filename of the mobile app
         caps.setCapability("appium:deviceName", "iPhone.*");
-        caps.setCapability("appium:deviceOrientation", "portrait");
+        caps.setCapability("appium:platformVersion", "26");
         caps.setCapability("appium:automationName", "XCUITest");
         MutableCapabilities sauceOptions = new MutableCapabilities();
         sauceOptions.setCapability("username", System.getenv("SAUCE_USERNAME"));
         sauceOptions.setCapability("accessKey", System.getenv("SAUCE_ACCESS_KEY"));
         sauceOptions.setCapability("sauceTunnel", System.getenv("SAUCE_ACCESS_KEY"));
-
         sauceOptions.setCapability("build", "Implementation-Demo");
         sauceOptions.setCapability("name", "iOS Real Device - Add Item To Cart");
+        sauceOptions.setCapability("appiumVersion", "latest");
         caps.setCapability("sauce:options", sauceOptions);
 
         URL url = new URL("https://ondemand.us-west-1.saucelabs.com:443/wd/hub");
@@ -53,7 +52,7 @@ public class iOSNativeAppTest {
     public void addToCart() throws InterruptedException {
         JavascriptExecutor js = (JavascriptExecutor) driver;
 
-        By backpack = AppiumBy.accessibilityId("Sauce Labs Backpack");
+        By backpack = AppiumBy.xpath("(//XCUIElementTypeImage[@name=\"Product Image\"])[1]");
         js.executeScript("sauce:context=Clicking on Backpack");
         waitAndClick(backpack);
 
