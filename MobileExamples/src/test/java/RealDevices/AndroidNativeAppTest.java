@@ -43,6 +43,8 @@ public class AndroidNativeAppTest {
         sauceOptions.setCapability("build", "Implementation-Demo");
         sauceOptions.setCapability("name", "Android Real Device - Add Item To Cart");
         sauceOptions.setCapability("appiumVersion", "latest");
+        sauceOptions.setCapability("networkCapture", true);
+        sauceOptions.setCapability("vitals", true);
         //sauceOptions.setCapability("tunnelName","<TUNNEL-NAME>");
         //sauceOptions.setCapability("tunnelOwner", "<TUNNEL-OWNER>");
         caps.setCapability("sauce:options", sauceOptions);

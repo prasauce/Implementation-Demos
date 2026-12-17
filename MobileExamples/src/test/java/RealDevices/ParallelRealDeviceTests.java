@@ -49,6 +49,8 @@ public class ParallelRealDeviceTests {
         sauceOptions.setCapability("build", "Parallelization-RDC-Build-"+timestamp);
         sauceOptions.setCapability("name", "Parallel Real Devices - Select Item From Catalog");
         sauceOptions.setCapability("appiumVersion", "latest");
+        sauceOptions.setCapability("networkCapture", true);
+        sauceOptions.setCapability("vitals", true);
         caps.setCapability("sauce:options", sauceOptions);
 
         URL url = new URL("https://ondemand.us-west-1.saucelabs.com:443/wd/hub");

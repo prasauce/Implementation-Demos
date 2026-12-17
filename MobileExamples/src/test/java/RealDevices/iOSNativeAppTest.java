@@ -41,6 +41,8 @@ public class iOSNativeAppTest {
         sauceOptions.setCapability("sauceTunnel", System.getenv("SAUCE_ACCESS_KEY"));
         sauceOptions.setCapability("build", "Implementation-Demo");
         sauceOptions.setCapability("name", "iOS Real Device - Add Item To Cart");
+        sauceOptions.setCapability("networkCapture", true);
+        sauceOptions.setCapability("vitals", true);
         sauceOptions.setCapability("appiumVersion", "latest");
         caps.setCapability("sauce:options", sauceOptions);
 
@@ -72,6 +74,8 @@ public class iOSNativeAppTest {
 
         boolean isItemInCart = numberOfCartItems.equals("1 Items");
         js.executeScript("sauce:context=Verifying Item is Present in Cart");
+
+        Thread.sleep(60000);
 
         Assert.assertTrue(isItemInCart);
     }
